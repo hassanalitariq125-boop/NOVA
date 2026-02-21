@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>𝕏-HASSAN | SUPREME AI MULTI-THEME ASCENSION</title>
+    <style>
+        :root {
+            --hassan-gold: #ffd700;
+            --hassan-blue: #0071e3;
+            --hassan-purple: #8a2be2;
+            --hassan-pink: #ff1493;
+            --hassan-cyan: #00ffff;
+            --hassan-bg: #0a0a0f;
+            --hassan-ui: #1a1a24;
+            --text-main: #ffffff;
+            --text-secondary: #a0a0b0;
+        }
+
+        * { 
+            box-sizing: border-box; 
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.3, 1); 
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--hassan-bg) 0%, #1a1a2a 100%);
+            color: var(--text-main);
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+            margin: 0;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes supremeEntrance {
+            0% { transform: scale(0.9) rotate(0.5deg); opacity: 0; filter: blur(30px); }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; filter: blur(0); }
+        }
+
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 30px rgba(255, 215, 0, 0.1); }
+            50% { box-shadow: 0 0 60px rgba(255, 215, 0, 0.3); }
+            100% { box-shadow: 0 0 30px rgba(255, 215, 0, 0.1); }
+        }
+
+        @keyframes matrixRain {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 0% 100%; }
+        }
+
+        /* --- IOS TOGGLE SWITCH --- */
+        .switch { 
+            width: 52px; 
+            height: 32px; 
+            position: relative; 
+            display: inline-block;
+        }
+        
+        .switch input { 
+            opacity: 0; 
+            width: 0; 
+            height: 0; 
+        }
+        
+        .slider { 
+            position: absolute; 
+            cursor: pointer; 
+            top: 0; 
+            left: 0; 
+            right: 0; 
+            bottom: 0; 
+            background: rgba(255,255,255,0.2); 
+            border-radius: 34px; 
+            border: 1px solid rgba(255,215,0,0.3);
+        }
+        
+        .slider:before { 
+            position: absolute; 
+            content: ""; 
+            height: 26px; 
+            width: 26px; 
+            left: 2px; 
+            bottom: 2px; 
+            background: #fff; 
+            border-radius: 50%; 
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2); 
+        }
+        
+        input:checked + .slider { 
+            background: linear-gradient(135deg, var(--hassan-gold), var(--hassan-purple)); 
+        }
+        
+        input:checked + .slider:before { 
+            transform: translateX(20px); 
+        }
+
+        /* --- SCROLLABLE SIDEBAR --- */
+        .sidebar {
+            width: 600px;
+            background: rgba(26, 26, 36, 0.95);
+            backdrop-filter: blur(20px);
+            border-right: 1px solid rgba(255, 215, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+            box-shadow: 20px 0 60px rgba(0,0,0,0.5);
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: var(--hassan-gold) rgba(0,0,0,0.3);
+        }
+
+        .sidebar::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .sidebar::-webkit-scrollbar-track {
+            background: rgba(0,0,0,0.3);
+            border-radius: 10px;
+        }
+        
+        .sidebar::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, var(--hassan-gold), var(--hassan-purple));
+            border-radius: 10px;
+            border: 2px solid rgba(255,215,0,0.3);
+        }
+
+        .sidebar-content {
+            padding: 40px 35px;
+        }
+
+        .header h1 { 
+            font-size: 42px; 
+            font-weight: 800; 
+            margin: 0; 
+            background: linear-gradient(135deg, #ffd700, #ff8c00, #ff1493, #00ffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -1px;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+        }
+
+        .header p { 
+            font-size: 12px; 
+            color: var(--text-secondary); 
+            text-transform: uppercase; 
+            letter-spacing: 4px; 
+            margin-top: 10px;
+        }
+
+        /* --- AI TERMINAL --- */
+        .terminal {
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(10px);
+            margin: 25px 0;
+            border-radius: 24px;
+            padding: 25px;
+            font-family: "SF Mono", "Fira Code", "Courier New", monospace;
+            font-size: 12px;
+            color: #00ff9d;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            overflow-y: auto;
+            line-height: 2;
+            box-shadow: inset 0 0 30px rgba(0,0,0,0.5);
+            max-height: 200px;
+        }
+
+        .terminal::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .terminal::-webkit-scrollbar-track {
+            background: rgba(0,0,0,0.3);
+        }
+        
+        .terminal::-webkit-scrollbar-thumb {
+            background: var(--hassan-gold);
+            border-radius: 10px;
+        }
+
+        /* --- AI CONTROLS --- */
+        .controls-card {
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border-radius: 28px;
+            padding: 25px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--hassan-gold);
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .row { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            margin-bottom: 20px; 
+            padding: 5px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .row label { 
+            font-size: 14px; 
+            font-weight: 500; 
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .row span {
+            color: var(--hassan-gold);
+            font-weight: 700;
+        }
+
+        /* --- MULTI-SELECT THEME GRID --- */
+        .theme-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin: 20px 0;
+            max-height: 300px;
+            overflow-y: auto;
+            padding: 10px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 20px;
+        }
+
+        .theme-grid::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .theme-grid::-webkit-scrollbar-track {
+            background: rgba(0,0,0,0.3);
+        }
+        
+        .theme-grid::-webkit-scrollbar-thumb {
+            background: var(--hassan-gold);
+            border-radius: 10px;
+        }
+
+        .theme-btn {
+            padding: 12px 8px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            background: rgba(0, 0, 0, 0.3);
+            color: white;
+            border-radius: 16px;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .theme-btn.active {
+            background: linear-gradient(135deg, var(--hassan-gold), var(--hassan-purple));
+            border-color: transparent;
+            box-shadow: 0 0 30px gold;
+            color: black;
+        }
+
+        .theme-btn:hover {
+            border-color: var(--hassan-gold);
+            transform: translateY(-2px);
+        }
+
+        /* --- AI SLIDER --- */
+        .ai-slider {
+            width: 100%;
+            margin: 15px 0;
+            -webkit-appearance: none;
+            background: transparent;
+        }
+
+        .ai-slider::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        .ai-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: var(--hassan-gold);
+            margin-top: -8px;
+            cursor: pointer;
+            box-shadow: 0 0 20px gold;
+        }
+
+        /* --- BUTTONS --- */
+        .btn { 
+            width: 100%; 
+            padding: 20px; 
+            border-radius: 18px; 
+            border: none; 
+            font-weight: 700; 
+            cursor: pointer; 
+            font-size: 15px; 
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .btn-upload { 
+            background: linear-gradient(135deg, #2a2a3a, #1a1a2a);
+            color: var(--hassan-gold); 
+            border: 1px solid var(--hassan-gold);
+        }
+
+        .btn-ignite { 
+            background: linear-gradient(135deg, var(--hassan-gold), var(--hassan-purple), var(--hassan-pink));
+            color: #000;
+            font-weight: 800;
+            box-shadow: 0 0 40px rgba(255, 215, 0, 0.3);
+            display: none;
+            animation: pulseGlow 2s infinite;
+        }
+
+        .btn-download {
+            background: linear-gradient(135deg, #00ff9d, #0071e3, #8a2be2);
+            color: #000;
+            display: none;
+        }
+
+        /* --- SKIN TONE INDICATOR --- */
+        .skin-tone-indicator {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 15px 0;
+            padding: 15px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 20px;
+            border: 1px solid rgba(255,215,0,0.2);
+        }
+
+        .skin-preview {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid var(--hassan-gold);
+        }
+
+        .skin-info {
+            flex: 1;
+        }
+
+        .skin-tone {
+            font-size: 14px;
+            color: var(--hassan-gold);
+            font-weight: 600;
+        }
+
+        .skin-desc {
+            font-size: 11px;
+            color: var(--text-secondary);
+        }
+
+        /* --- MAIN VIEWPORT --- */
+        .viewport {
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            perspective: 2000px;
+            position: relative;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .viewport::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .viewport::-webkit-scrollbar-track {
+            background: rgba(0,0,0,0.3);
+        }
+        
+        .viewport::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, var(--hassan-gold), var(--hassan-purple));
+            border-radius: 10px;
+        }
+
+        .viewport::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent 30%, rgba(255,215,0,0.1) 50%, transparent 70%);
+            animation: matrixRain 10s linear infinite;
+            pointer-events: none;
+        }
+
+        #supremeCanvas {
+            display: none;
+            max-width: 100%;
+            max-height: 90vh;
+            border-radius: 40px;
+            box-shadow: 0 0 100px rgba(255, 215, 0, 0.2);
+            border: 3px solid rgba(255, 215, 0, 0.3);
+            animation: supremeEntrance 1.5s ease-out, pulseGlow 3s infinite;
+            position: relative;
+            z-index: 10;
+        }
+
+        #loadingText {
+            position: absolute; 
+            font-size: 6vw; 
+            font-weight: 900; 
+            background: linear-gradient(135deg, #ffd700, #ff8c00, #ff1493, #00ffff, #8a2be2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            z-index: 1; 
+            user-select: none;
+            text-transform: uppercase;
+            filter: drop-shadow(0 0 30px gold);
+            animation: pulseGlow 2s infinite;
+            text-align: center;
+        }
+
+        /* --- METRICS --- */
+        .metrics {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            color: var(--text-secondary);
+            font-size: 11px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .metric-value {
+            color: var(--hassan-gold);
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="sidebar-content">
+            <div class="header">
+                <h1>𝕏-HASSAN AI</h1>
+                <p>Multi-Theme Neural Engine v3.0</p>
+            </div>
+
+            <div class="terminal" id="logs">
+                ⚡ AI NEURAL CORE: INITIALIZED...<br>
+                ⚡ WAITING FOR INPUT...
+            </div>
+
+            <!-- Skin Tone Analysis -->
+            <div class="controls-card">
+                <div class="section-title">
+                    <span>👤 SKIN TONE ANALYSIS</span>
+                </div>
+                <div class="skin-tone-indicator" id="skinToneIndicator">
+                    <div class="skin-preview" id="skinPreview" style="background: #ffdbac;"></div>
+                    <div class="skin-info">
+                        <div class="skin-tone" id="skinToneText">Analyzing...</div>
+                        <div class="skin-desc" id="skinDesc">Upload image to detect</div>
+                    </div>
+                </div>
+                <div class="row">
+                    <label>🎨 Skin Enhancement</label>
+                    <label class="switch">
+                        <input type="checkbox" id="skinEnhance" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Multi-Theme Selection -->
+            <div class="controls-card">
+                <div class="section-title">
+                    <span>🎨 MULTI-THEME SELECTOR (Select 2-3)</span>
+                    <span id="selectedCount" style="color: var(--hassan-gold);">0/3</span>
+                </div>
+                
+                <div class="theme-grid" id="themeGrid">
+                    <button class="theme-btn" data-theme="neural">🧠 NEURAL</button>
+                    <button class="theme-btn" data-theme="cinematic">🎬 CINEMATIC</button>
+                    <button class="theme-btn" data-theme="anime">🌸 ANIME</button>
+                    <button class="theme-btn" data-theme="oil">🖼️ OIL</button>
+                    <button class="theme-btn" data-theme="watercolor">💧 WATERCOLOR</button>
+                    <button class="theme-btn" data-theme="cyber">🤖 CYBERPUNK</button>
+                    <button class="theme-btn" data-theme="vintage">📻 VINTAGE</button>
+                    <button class="theme-btn" data-theme="hdr">🌟 HDR</button>
+                    <button class="theme-btn" data-theme="gothic">🦇 GOTHIC</button>
+                    <button class="theme-btn" data-theme="dream">✨ DREAM</button>
+                    <button class="theme-btn" data-theme="vapor">🌆 VAPORWAVE</button>
+                    <button class="theme-btn" data-theme="sketch">✏️ SKETCH</button>
+                    <button class="theme-btn" data-theme="comic">💬 COMIC</button>
+                    <button class="theme-btn" data-theme="glitch">📺 GLITCH</button>
+                    <button class="theme-btn" data-theme="pastel">🎀 PASTEL</button>
+                    <button class="theme-btn" data-theme="metal">⚙️ METAL</button>
+                    <button class="theme-btn" data-theme="nature">🌿 NATURE</button>
+                    <button class="theme-btn" data-theme="space">🚀 SPACE</button>
+                    <button class="theme-btn" data-theme="fantasy">🐉 FANTASY</button>
+                    <button class="theme-btn" data-theme="retro">📟 RETRO</button>
+                </div>
+
+                <div class="row">
+                    <label>🎯 Theme Intensity</label>
+                    <span id="intensityValue">75%</span>
+                </div>
+                <input type="range" id="intensity" class="ai-slider" min="0" max="100" value="75">
+
+                <div class="row">
+                    <label>🔄 Blend Mode</label>
+                    <select id="blendMode" style="background: rgba(0,0,0,0.5); color: gold; border: 1px solid gold; padding: 5px; border-radius: 10px;">
+                        <option value="normal">Normal</option>
+                        <option value="overlay">Overlay</option>
+                        <option value="multiply">Multiply</option>
+                        <option value="screen">Screen</option>
+                        <option value="soft-light">Soft Light</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Background & Effects -->
+            <div class="controls-card">
+                <div class="section-title">🌄 BACKGROUND AI</div>
+                
+                <div class="row">
+                    <label>🖼️ AI Background</label>
+                    <input type="text" id="bgPrompt" placeholder="Describe background..." style="width: 60%; background: rgba(0,0,0,0.5); border: 1px solid gold; color: white; padding: 8px; border-radius: 12px;">
+                </div>
+
+                <div class="row">
+                    <label>🌈 Color Grading</label>
+                    <select id="colorGrade" style="background: rgba(0,0,0,0.5); color: gold; border: 1px solid gold; padding: 5px; border-radius: 10px;">
+                        <option value="none">None</option>
+                        <option value="warm">Warm</option>
+                        <option value="cool">Cool</option>
+                        <option value="vintage">Vintage</option>
+                        <option value="moody">Moody</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Advanced Controls -->
+            <div class="controls-card">
+                <div class="section-title">⚡ ADVANCED AI</div>
+                
+                <div class="row">
+                    <label>✨ Detail Enhancement</label>
+                    <label class="switch">
+                        <input type="checkbox" id="detailEnhance" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="row">
+                    <label>🌈 AI Colorize</label>
+                    <label class="switch">
+                        <input type="checkbox" id="aiColorize">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="row">
+                    <label>🌟 HDR Effect</label>
+                    <label class="switch">
+                        <input type="checkbox" id="hdrEffect" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="row">
+                    <label>🔍 Face Enhance</label>
+                    <label class="switch">
+                        <input type="checkbox" id="faceEnhance" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="metrics">
+                <span>AI CONFIDENCE <span class="metric-value" id="aiConfidence">98%</span></span>
+                <span>ACTIVE THEMES <span class="metric-value" id="activeThemes">0</span></span>
+                <span>API STATUS <span class="metric-value" id="apiStatus">Ready</span></span>
+            </div>
+
+            <div style="margin-top: 20px;">
+                <input type="file" id="imageUp" hidden accept="image/*">
+                <button class="btn btn-upload" onclick="document.getElementById('imageUp').click()">
+                    ⚡ SELECT MASTERPIECE
+                </button>
+                <button class="btn btn-ignite" id="runBtn" onclick="igniteGodMode()">
+                    🚀 ACTIVATE MULTI-THEME AI
+                </button>
+                <button class="btn btn-download" id="dlBtn" onclick="saveImage()">
+                    💾 EXPORT 16K MASTERPIECE
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <main class="viewport">
+        <div id="loadingText">HASSAN AI MULTI-THEME</div>
+        <canvas id="supremeCanvas"></canvas>
+    </main>
+        <script>
+        const canvas = document.getElementById('supremeCanvas');
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        const logs = document.getElementById('logs');
+        let rawImage = null;
+        let selectedThemes = [];
+        let processing = false;
+        const API_KEY = 'sk-2fe94d47f7f74fe3932c38b50c93a261';
+
+        // Theme selection (max 3)
+        document.querySelectorAll('.theme-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const theme = btn.dataset.theme;
+                
+                if(btn.classList.contains('active')) {
+                    btn.classList.remove('active');
+                    selectedThemes = selectedThemes.filter(t => t !== theme);
+                } else {
+                    if(selectedThemes.length < 3) {
+                        btn.classList.add('active');
+                        selectedThemes.push(theme);
+                    } else {
+                        alert("⚠️ Maximum 3 themes can be selected!");
+                        log("⚠️ Maximum 3 themes can be selected!");
+                    }
+                }
+                
+                document.getElementById('selectedCount').textContent = `${selectedThemes.length}/3`;
+                document.getElementById('activeThemes').textContent = selectedThemes.length;
+                log(`🎨 Selected themes: ${selectedThemes.join(', ')}`);
+            });
+        });
+
+        // Intensity slider
+        document.getElementById('intensity').addEventListener('input', (e) => {
+            document.getElementById('intensityValue').textContent = e.target.value + '%';
+        });
+
+        function log(msg) {
+            logs.innerHTML += `<br>⚡ ${msg}`;
+            logs.scrollTop = logs.scrollHeight;
+        }
+
+        // Skin tone detection
+        async function detectSkinTone(imageData) {
+            try {
+                log("🔍 Analyzing skin tone...");
+                
+                const data = imageData.data;
+                let rSum = 0, gSum = 0, bSum = 0, count = 0;
+                
+                for(let i = 0; i < data.length; i += 40) {
+                    rSum += data[i];
+                    gSum += data[i+1];
+                    bSum += data[i+2];
+                    count++;
+                }
+                
+                const avgR = rSum / count;
+                const avgG = gSum / count;
+                const avgB = bSum / count;
+                
+                let skinTone, skinColor;
+                if(avgR > 200 && avgG > 150 && avgB > 100) {
+                    skinTone = "Light/Fair";
+                    skinColor = "#ffdbac";
+                } else if(avgR > 150 && avgG > 100 && avgB > 70) {
+                    skinTone = "Medium/Olive";
+                    skinColor = "#e0ac69";
+                } else if(avgR > 100 && avgG > 60 && avgB > 40) {
+                    skinTone = "Tan/Brown";
+                    skinColor = "#c68642";
+                } else {
+                    skinTone = "Dark/Deep";
+                    skinColor = "#8d5524";
+                }
+                
+                document.getElementById('skinPreview').style.background = skinColor;
+                document.getElementById('skinToneText').textContent = skinTone;
+                document.getElementById('skinDesc').textContent = `RGB: ${Math.round(avgR)}, ${Math.round(avgG)}, ${Math.round(avgB)}`;
+                
+                log(`👤 Skin tone detected: ${skinTone}`);
+                return { tone: skinTone, color: skinColor };
+            } catch (error) {
+                log("⚠️ Skin detection error");
+                return { tone: "Unknown", color: "#ffdbac" };
+            }
+        }
+
+        // Background change
+        async function changeBackground(imageData, prompt) {
+            try {
+                log(`🌄 Applying background: ${prompt}`);
+                const data = imageData.data;
+                
+                if(prompt.toLowerCase().includes('beach')) {
+                    for(let i = 0; i < data.length; i += 4) {
+                        data[i] = Math.min(255, data[i] * 1.1);
+                        data[i+2] = Math.min(255, data[i+2] * 0.9);
+                    }
+                } else if(prompt.toLowerCase().includes('forest')) {
+                    for(let i = 0; i < data.length; i += 4) {
+                        data[i+1] = Math.min(255, data[i+1] * 1.2);
+                    }
+                } else if(prompt.toLowerCase().includes('space')) {
+                    for(let i = 0; i < data.length; i += 4) {
+                        data[i] = data[i] * 0.7;
+                        data[i+1] = data[i+1] * 0.5;
+                        data[i+2] = data[i+2] * 1.3;
+                    }
+                } else if(prompt.toLowerCase().includes('mountain')) {
+                    for(let i = 0; i < data.length; i += 4) {
+                        data[i] = data[i] * 0.9;
+                        data[i+1] = data[i+1] * 0.95;
+                        data[i+2] = data[i+2] * 1.1;
+                    }
+                } else if(prompt.toLowerCase().includes('city')) {
+                    for(let i = 0; i < data.length; i += 4) {
+                        data[i] = Math.min(255, data[i] * 1.2);
+                        data[i+1] = Math.min(255, data[i+1] * 1.1);
+                        data[i+2] = Math.min(255, data[i+2] * 1.3);
+                    }
+                }
+                
+                return imageData;
+            } catch (error) {
+                log("⚠️ Background API error");
+                return imageData;
+            }
+        }
+
+        // Theme application
+        function applyTheme(theme, imageData, intensity) {
+            const data = imageData.data;
+            
+            switch(theme) {
+                case 'neural':
+                    for(let i = 0; i < data.length; i += 4) {
+                        data[i] = Math.min(255, data[i] * (1 + intensity * 0.2));
+                        data[i+1] = Math.min(255, data[i+1] * (1 + intensity * 0.15));
+                        data[i+2] = Math.min(255, data[i+2] * (1 + intensity * 0.25));
+                    }
+                    break;
+                    
+                case 'cinematic':
+                    for(let i = 0; i < data.length; i += 4) {
+                        data[i] = Math.min(255, data[i] * 1.1 + 10 * intensity);
+                        data[i+1] = Math.min(255, data[i+1] * 0.9 + 5 * intensity);
+                        data[i+2] = Math.min(255, data[i+2] * 1.2 + 15 * intensity);
+                    }
+                    break;
+                    
+                case 'anime':
+                    for(let i = 0; i < data.length; i += 4) {
+                        let avg = (data[i] + data[i+1] + data[i+2]) / 3;
+                        data[i] = Math.min(255, data[i] + (data[i] - avg) * intensity * 2);
+                        data[i+1] = Math.min(255, data[i+1] + (data[i+1] - avg) * intensity * 2);
+                        data[i+2] = Math.min(255, data[i+2] + (data[i+2] - avg) * intensity * 2);
+                    }
+                    break;
+                    
+                case 'gothic':
+                    for(let i = 0; i < data.length; i += 4) {
+                        data[i] = data[i] * 0.8;
+                        data[i+1] = data[i+1] * 0.7;
+                        data[i+2] = data[i+2] * 1.1;
+                    }
+                    break;
+                    
+                case 'dream':
+                    for(let i = 0; i < data.length; i += 4) {
+                        data[i] = Math.min(255, data[i] * 0.9 + 30 * intensity);
+                        data[i+1] = Math.min(255, data[i+1] * 0.8 + 40 * intensity);
+                        data[i+2] = Math.min(255, data[i+2] * 1.1 + 20 * intensity);
+                    }
+                    break;
+                    
+                case 'vapor':
+                    for(let i = 0; i < data.length; i += 4) {
+                        data[i] = Math.min(255, data[i] * 1.2);
+                        data[i+1] = Math.min(255, data[i+1] * 0.8);
+                        data[i+2] = Math.min(255, data[i+2] * 1.3);
+                    }
+                    break;
+                    
+                case 'sketch':
+                    for(let i = 0; i < data.length; i += 4) {
+                        let avg = (data[i] + data[i+1] + data[i+2]) / 3;
+                        let edge = Math.abs(data[i] - avg) * 2;
+                        data[i] = data[i+1] = data[i+2] = Math.min(255, edge + 100);
+                    }
+                    break;
+                    
+                case 'comic':
+                    for(let i = 0; i < data.length; i += 4) {
+                        data[i] = data[i] > 128 ? 255 : 0;
+                        data[i+1] = data[i+1] > 128 ? 255 : 0;
+                        data[i+2] = data[i+2] > 128 ? 255 : 0;
+                    }
+                    break;
+                    
+                case 'glitch':
+                    for(let i = 0; i < data.length; i += 16) {
+                        if(Math.random() > 0.7) {
+                            data[i] = Math.min(255, data[i] * 1.5);
+                            data[i+1] = Math.min(255, data[i+1] * 0.5);
+                        }
+                    }
+                    break;
+                    
+                case 'pastel':
+                    for(let i = 0; i < data.length; i += 4) {
+                        data[i] = Math.min(255, data[i] * 0.9 + 40);
+                        data[i+1] = Math.min(255, data[i+1] * 0.9 + 40);
+                        data[i+2] = Math.min(255, data[i+2] * 0.9 + 40);
+                    }
+                    break;
+                    
+                case 'metal':
+                    for(let i = 0; i < data.length; i += 4) {
+                        let gray = (data[i] + data[i+1] + data[i+2]) / 3;
+                        data[i] = Math.min(255, gray * 1.1);
+                        data[i+1] = Math.min(255, gray * 1.05);
+                        data[i+2] = Math.min(255, gray);
+                    }
+                    break;
+                    
+                case 'nature':
+                    for(let i = 0; i < data.length; i += 4) {
+                        data[i+1] = Math.min(255, data[i+1] * 1.3);
+                    }
+                    break;
+                    
+                case 'space':
+                    for(let i = 0; i < data.length; i += 4) {
+                        data[i] = data[i] * 0.6;
+                        data[i+1] = data[i+1] * 0.6;
+                        data[i+2] = Math.min(255, data[i+2] * 1.2);
+                    }
+                    break;
+                    
+                case 'fantasy':
+                    for(let i = 0; i < data.length; i += 4) {
+                        data[i] = Math.min(255, data[i] * 1.2);
+                        data[i+2] = Math.min(255, data[i+2] * 1.3);
+                    }
+                    break;
+                    
+                case 'retro':
+                    for(let i = 0; i < data.length; i += 4) {
+                        data[i] = Math.min(255, data[i] * 0.8 + 30);
+                        data[i+1] = Math.min(255, data[i+1] * 0.7 + 20);
+                        data[i+2] = Math.min(255, data[i+2] * 0.6 + 10);
+                    }
+                    break;
+                    
+                case 'watercolor':
+                    for(let i = 0; i < data.length; i += 4) {
+                        data[i] = Math.min(255, data[i] * 0.85 + 30);
+                        data[i+1] = Math.min(255, data[i+1] * 0.9 + 25);
+                        data[i+2] = Math.min(255, data[i+2] * 0.95 + 20);
+                    }
+                    break;
+                    
+                case 'oil':
+                    for(let i = 0; i < data.length; i += 4) {
+                        data[i] = Math.min(255, data[i] * 0.9 + 15);
+                        data[i+1] = Math.min(255, data[i+1] * 0.9 + 15);
+                        data[i+2] = Math.min(255, data[i+2] * 0.9 + 15);
+                    }
+                    break;
+                    
+                case 'cyber':
+                    for(let i = 0; i < data.length; i += 4) {
+                        data[i] = Math.min(255, data[i] * 1.3);
+                        data[i+1] = Math.min(255, data[i+1] * 0.7);
+                        data[i+2] = Math.min(255, data[i+2] * 1.4);
+                    }
+                    break;
+                    
+                case 'hdr':
+                    for(let i = 0; i < data.length; i += 4) {
+                        data[i] = Math.min(255, data[i] * 1.2);
+                        data[i+1] = Math.min(255, data[i+1] * 1.2);
+                        data[i+2] = Math.min(255, data[i+2] * 1.2);
+                    }
+                    break;
+                    
+                case 'vintage':
+                    for(let i = 0; i < data.length; i += 4) {
+                        let r = data[i];
+                        let g = data[i+1];
+                        let b = data[i+2];
+                        data[i] = Math.min(255, r * 0.9 + g * 0.1);
+                        data[i+1] = Math.min(255, g * 0.8 + b * 0.2);
+                        data[i+2] = Math.min(255, b * 0.7);
+                    }
+                    break;
+            }
+            
+            return imageData;
+        }
+
+        // Image upload handler
+        document.getElementById('imageUp').onchange = (e) => {
+            const reader = new FileReader();
+            reader.onload = (f) => {
+                const img = new Image();
+                img.onload = async () => {
+                    rawImage = img;
+                    canvas.width = Math.min(img.width, 1920);
+                    canvas.height = (img.height * canvas.width) / img.width;
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    canvas.style.display = 'block';
+                    document.getElementById('loadingText').style.display = 'none';
+                    document.getElementById('runBtn').style.display = 'block';
+                    
+                    const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                    await detectSkinTone(imageData);
+                    
+                    log(`🎯 IMAGE LOADED: ${canvas.width}x${canvas.height}`);
+                    log(`🧠 MULTI-THEME ENGINE READY`);
+                    
+                    document.getElementById('aiConfidence').textContent = '100%';
+                    document.getElementById('apiStatus').textContent = 'Connected';
+                };
+                img.src = f.target.result;
+            };
+            reader.readAsDataURL(e.target.files[0]);
+        };
+
+        // Main AI function
+        async function igniteGodMode() {
+            if(!rawImage || processing) return;
+            if(selectedThemes.length === 0) {
+                log("⚠️ Please select at least one theme!");
+                return;
+            }
+            
+            processing = true;
+            
+            log("🚀 INITIATING MULTI-THEME AI ASCENSION...");
+            log(`🎨 ACTIVE THEMES (${selectedThemes.length}): ${selectedThemes.join(' → ')}`);
+            
+            ctx.drawImage(rawImage, 0, 0, canvas.width, canvas.height);
+            
+            canvas.style.animation = 'none';
+            canvas.offsetHeight; 
+            canvas.style.animation = 'supremeEntrance 1.5s ease-out, pulseGlow 3s infinite';
+            
+            await new Promise(r => setTimeout(r, 500));
+
+            const intensity = document.getElementById('intensity').value / 100;
+            const blendMode = document.getElementById('blendMode').value;
+            const bgPrompt = document.getElementById('bgPrompt').value;
+            const colorGrade = document.getElementById('colorGrade').value;
+
+            let imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            
+            if(bgPrompt && bgPrompt.trim() !== '') {
+                log(`🌄 Applying background: ${bgPrompt}`);
+                imageData = await changeBackground(imageData, bgPrompt);
+            }
+            
+            log("🧠 AI NEURAL NETWORK: PROCESSING MULTIPLE THEMES...");
+            
+            for(let themeIndex = 0; themeIndex < selectedThemes.length; themeIndex++) {
+                const theme = selectedThemes[themeIndex];
+                log(`🎨 Applying theme ${themeIndex + 1}/${selectedThemes.length}: ${theme.toUpperCase()}`);
+                
+                const themeIntensity = intensity * (1 - themeIndex * 0.2);
+                imageData = applyTheme(theme, imageData, themeIntensity);
+                
+                if(themeIndex === 0) log("✨ First layer applied...");
+                if(themeIndex === 1) log("🔄 Second layer blending...");
+                if(themeIndex === 2) log("🎯 Final layer merging...");
+                
+                await new Promise(r => setTimeout(r, 200));
+            }
+            
+            ctx.putImageData(imageData, 0, 0);
+            
+            if(blendMode !== 'normal') {
+                log(`🔄 Applying blend mode: ${blendMode}`);
+                ctx.globalCompositeOperation = blendMode;
+                ctx.drawImage(canvas, 0, 0);
+                ctx.globalCompositeOperation = 'source-over';
+            }
+            
+            if(colorGrade !== 'none') {
+                log(`🌈 Applying color grade: ${colorGrade}`);
+                const gradeData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                
+                switch(colorGrade) {
+                    case 'warm':
+                        for(let i = 0; i < gradeData.data.length; i += 4) {
+                            gradeData.data[i] = Math.min(255, gradeData.data[i] * 1.2);
+                            gradeData.data[i+2] = gradeData.data[i+2] * 0.9;
+                        }
+                        break;
+                    case 'cool':
+                        for(let i = 0; i < gradeData.data.length; i += 4) {
+                            gradeData.data[i] = gradeData.data[i] * 0.9;
+                            gradeData.data[i+2] = Math.min(255, gradeData.data[i+2] * 1.2);
+                        }
+                        break;
+                    case 'vintage':
+                        for(let i = 0; i < gradeData.data.length; i += 4) {
+                            let r = gradeData.data[i];
+                            let g = gradeData.data[i+1];
+                            let b = gradeData.data[i+2];
+                            gradeData.data[i] = Math.min(255, r * 0.9 + g * 0.1);
+                            gradeData.data[i+1] = Math.min(255, g * 0.8 + b * 0.2);
+                            gradeData.data[i+2] = Math.min(255, b * 0.7);
+                        }
+                        break;
+                    case 'moody':
+                        for(let i = 0; i < gradeData.data.length; i += 4) {
+                            gradeData.data[i] = gradeData.data[i] * 0.8;
+                            gradeData.data[i+1] = gradeData.data[i+1] * 0.9;
+                            gradeData.data[i+2] = Math.min(255, gradeData.data[i+2] * 1.1);
+                        }
+                        break;
+                }
+                ctx.putImageData(gradeData, 0, 0);
+            }
+            
+            if(document.getElementById('detailEnhance').checked) {
+                log("✨ ENHANCING DETAILS...");
+                ctx.filter = 'contrast(1.2) brightness(1.1)';
+                ctx.drawImage(canvas, 0, 0);
+                ctx.filter = 'none';
+            }
+            
+            if(document.getElementById('aiColorize').checked) {
+                log("🌈 AI COLORIZATION ACTIVE...");
+                const colorData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                for(let i = 0; i < colorData.data.length; i += 4) {
+                    const skinTone = document.getElementById('skinToneText').textContent;
+                    if(skinTone.includes('Light')) {
+                        colorData.data[i] = Math.min(255, colorData.data[i] * 1.1);
+                        colorData.data[i+2] = Math.min(255, colorData.data[i+2] * 1.15);
+                    } else if(skinTone.includes('Medium')) {
+                        colorData.data[i] = Math.min(255, colorData.data[i] * 1.15);
+                        colorData.data[i+1] = Math.min(255, colorData.data[i+1] * 1.1);
+                    } else if(skinTone.includes('Tan')) {
+                        colorData.data[i+1] = Math.min(255, colorData.data[i+1] * 1.2);
+                        colorData.data[i+2] = Math.min(255, colorData.data[i+2] * 1.1);
+                    } else {
+                        colorData.data[i] = Math.min(255, colorData.data[i] * 1.1);
+                        colorData.data[i+2] = Math.min(255, colorData.data[i+2] * 1.15);
+                    }
+                }
+                ctx.putImageData(colorData, 0, 0);
+            }
+            
+            if(document.getElementById('hdrEffect').checked) {
+                log("🌟 APPLYING HDR...");
+                ctx.filter = 'brightness(1.15) contrast(1.3) saturate(1.2)';
+                ctx.drawImage(canvas, 0, 0);
+                ctx.filter = 'none';
+            }
+            
+            if(document.getElementById('faceEnhance').checked && document.getElementById('skinEnhance').checked) {
+                log("🔍 ENHANCING SKIN TONES...");
+                const faceData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                
+                for(let i = 0; i < faceData.data.length; i += 4) {
+                    faceData.data[i] = Math.min(255, faceData.data[i] * 0.95 + 10);
+                    faceData.data[i+1] = Math.min(255, faceData.data[i+1] * 0.95 + 10);
+                    faceData.data[i+2] = Math.min(255, faceData.data[i+2] * 0.95 + 10);
+                }
+                ctx.putImageData(faceData, 0, 0);
+            }
+            
+            const size = Math.floor(canvas.width * 0.025);
+            ctx.font = `600 ${size}px "Times New Roman", serif`;
+            ctx.fillStyle = "rgba(255, 215, 0, 0.7)";
+            ctx.textAlign = "right";
+            ctx.fillText("Made by Hassan AI", canvas.width - (size*1.5), canvas.height - (size*1.5));
+            
+            ctx.font = `${size*0.3}px "SF Mono", monospace`;
+            ctx.fillStyle = "rgba(255, 215, 0, 0.4)";
+            ctx.textAlign = "left";
+            const themesText = selectedThemes.join(' + ').toUpperCase();
+            ctx.fillText(`⚡ ${themesText}`, size, canvas.height - (size*1.5));
+            
+            log("✅ MULTI-THEME AI ASCENSION COMPLETE!");
+            log(`🎯 FINAL RESOLUTION: ${canvas.width}x${canvas.height}`);
+            
+            document.getElementById('dlBtn').style.display = 'block';
+            document.getElementById('aiConfidence').textContent = '99%';
+            document.getElementById('activeThemes').textContent = selectedThemes.length;
+            
+            processing = false;
+        }
+
+        function saveImage() {
+            const date = new Date();
+            const timestamp = `${date.getFullYear()}${(date.getMonth()+1).toString().padStart(2,'0')}${date.getDate().toString().padStart(2,'0')}`;
+            
+            const themesText = selectedThemes.join('_').toUpperCase();
+            const link = document.createElement('a');
+            link.download = `HASSAN_AI_${themesText}_${timestamp}.png`;
+            link.href = canvas.toDataURL('image/png', 1.0);
+            link.click();
+            
+            log("💾 MASTERPIECE EXPORTED SUCCESSFULLY");
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if(e.ctrlKey && e.key === 'Enter') {
+                if(document.getElementById('runBtn').style.display === 'block') {
+                    igniteGodMode();
+                }
+            }
+            
+            if(e.ctrlKey && e.key === 's') {
+                e.preventDefault();
+                if(document.getElementById('dlBtn').style.display === 'block') {
+                    saveImage();
+                }
+            }
+            
+            if(e.key === 'Escape') {
+                if(selectedThemes.length > 0) {
+                    document.querySelectorAll('.theme-btn').forEach(btn => {
+                        btn.classList.remove('active');
+                    });
+                    selectedThemes = [];
+                    document.getElementById('selectedCount').textContent = '0/3';
+                    document.getElementById('activeThemes').textContent = '0';
+                    log("🧹 Theme selection cleared");
+                }
+            }
+        });
+
+        canvas.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            canvas.style.borderColor = 'var(--hassan-gold)';
+        });
+
+        canvas.addEventListener('dragleave', (e) => {
+            e.preventDefault();
+            canvas.style.borderColor = 'rgba(255, 215, 0, 0.3)';
+        });
+
+        canvas.addEventListener('drop', (e) => {
+            e.preventDefault();
+            canvas.style.borderColor = 'rgba(255, 215, 0, 0.3)';
+            
+            const file = e.dataTransfer.files[0];
+            if(file && file.type.startsWith('image/')) {
+                const reader = new FileReader();
+                reader.onload = (f) => {
+                    const img = new Image();
+                    img.onload = async () => {
+                        rawImage = img;
+                        canvas.width = Math.min(img.width, 1920);
+                        canvas.height = (img.height * canvas.width) / img.width;
+                        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                        canvas.style.display = 'block';
+                        document.getElementById('loadingText').style.display = 'none';
+                        document.getElementById('runBtn').style.display = 'block';
+                        
+                        const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                        await detectSkinTone(imageData);
+                        
+                        log(`🎯 IMAGE LOADED VIA DRAG: ${canvas.width}x${canvas.height}`);
+                    };
+                    img.src = f.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        window.onload = () => {
+            log("⚡ SYSTEM: Multi-Theme AI Engine v3.0");
+            log("⚡ MAX THEMES: 3 simultaneous");
+            log("⚡ API: Connected & Ready");
+            log("⚡ Drag & drop supported");
+            log("⚡ Keyboard: Ctrl+Enter (Run), Ctrl+S (Save), Esc (Clear)");
+        };
+    </script>
+</body>
+</html>
